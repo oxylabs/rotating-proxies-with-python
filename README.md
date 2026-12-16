@@ -339,6 +339,24 @@ cart or a login. Rotating mid-session is what breaks those.
 Rotating for breadth, sticky for depth. Oxylabs Residential Proxies rotate by default and can hold
 an IP for up to 24 hours when you need the session to persist.
 
+### What if the sticky IP goes offline before the session is done?
+
+By default the session continues on any free address. Oxylabs Residential Proxies also offer lookalike
+sessions (`sessid_similar_ip`), which replace a lost exit node with an IP matched on city, ISP and
+device platform, so the change is gradual rather than random — useful when a cart, a login or a browser
+profile expects the connection to stay consistent. It is set in the proxy username, so the rest of
+your code stays as it is:
+
+```python
+USERNAME = 'customer-USERNAME-cc-US-city-los_angeles-sessid_similar_ip-abc123-sesstime-30'
+
+scheme_proxy_map = {
+    'https': f'http://{USERNAME}:PASSWORD@pr.oxylabs.io:7777',
+}
+```
+
+See the [session control documentation](https://developers.oxylabs.io/products/proxies/residential-proxies/session-control?utm_source=github&utm_medium=referral&utm_content=rotating-proxies-with-python&groupid=877).
+
 ### Does async rotation help?
 
 Yes — the last section rewrites the loop with `aiohttp`, which is where the throughput actually
