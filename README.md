@@ -357,6 +357,24 @@ scheme_proxy_map = {
 
 See the [session control documentation](https://developers.oxylabs.io/products/proxies/residential-proxies/session-control?utm_source=github&utm_medium=referral&utm_content=rotating-proxies-with-python&groupid=877).
 
+### Can one run rotate across several countries?
+
+Yes. Oxylabs Residential and Mobile Proxies accept up to 20 comma-separated ISO 3166-1 alpha-2 country
+codes in the `cc` username parameter, so one rotating endpoint covers every market in the list instead of
+needing a separate proxy entry per country. Exit nodes are handed out in proportion to the pool available
+in each country:
+
+```python
+USERNAME = 'customer-USERNAME-cc-DE,FR,GB,US,LT'
+
+scheme_proxy_map = {
+    'https': f'http://{USERNAME}:PASSWORD@pr.oxylabs.io:7777',
+}
+```
+
+City, state, continent, ZIP, ASN and coordinate targeting do not apply while a country list is in use.
+See the [location settings documentation](https://developers.oxylabs.io/products/proxies/residential-proxies/location-settings?utm_source=github&utm_medium=referral&utm_content=rotating-proxies-with-python&groupid=877).
+
 ### Does async rotation help?
 
 Yes — the last section rewrites the loop with `aiohttp`, which is where the throughput actually
